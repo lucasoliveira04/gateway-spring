@@ -3,13 +3,22 @@ spring:
     gateway:
       metrics:
         enabled: true
+
       routes:
-        - id: payment-service
+        - id: payment-service-local
           uri: http://host.docker.internal:8082
           predicates:
             - Path=/payments/**
           filters:
             - RewritePath=/payments/(?<segment>.*), /api/v1/payments/${segment}
+
+        - id: payment-service-docker
+          uri: http://payments-service:8082
+          predicates:
+            - Path=/payments/**
+          filters:
+            - RewritePath=/payments/(?<segment>.*), /api/v1/payments/${segment}
+
 
 management:
   endpoints:
