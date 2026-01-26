@@ -1,6 +1,8 @@
 spring:
   cloud:
     gateway:
+      metrics:
+        enabled: true
       routes:
         - id: payment-service
           uri: http://host.docker.internal:8082
@@ -13,7 +15,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: prometheus
 
   endpoint:
     health:
@@ -24,13 +26,16 @@ management:
   metrics:
     enable:
       all: true
+
     distribution:
       percentiles-histogram:
         http.server.requests: true
         spring.cloud.gateway.requests: true
+
       percentiles:
         http.server.requests: 0.5,0.75,0.9,0.95,0.99
         spring.cloud.gateway.requests: 0.5,0.75,0.9,0.95,0.99
+
       sla:
         http.server.requests: 100ms,300ms,500ms,1s,2s,5s
         spring.cloud.gateway.requests: 100ms,300ms,500ms,1s,2s,5s
