@@ -12,6 +12,8 @@ services:
 networks:
   events-backend:
     external: true
+    name: payments_events-backend
+
   payments-net:
     external: true
-    name: payment-servicegit_payments-net
+    name: payments_payments-net
