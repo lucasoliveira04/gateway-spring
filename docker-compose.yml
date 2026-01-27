@@ -1,0 +1,17 @@
+services:
+  api-gateway:
+    image: api-gateway:latest
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks:
+      - events-backend
+      - payments-net
+
+networks:
+  events-backend:
+    external: true
+  payments-net:
+    external: true
+    name: payment-servicegit_payments-net
