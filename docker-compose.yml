@@ -1,5 +1,6 @@
 services:
   api-gateway:
+    build: .
     image: api-gateway:latest
     container_name: api-gateway
     ports:
@@ -7,13 +8,7 @@ services:
     restart: unless-stopped
     networks:
       - events-backend
-      - payments-net
 
 networks:
   events-backend:
     external: true
-    name: payments_events-backend
-
-  payments-net:
-    external: true
-    name: payments_payments-net
